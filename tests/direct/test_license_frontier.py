@@ -59,7 +59,7 @@ def test_reacquisition_rejects_different_evidence_and_incomplete_profiles(direct
     assert direct_vm.run_validator() is False  # Redundant alternative still changes the evidence.
 
 
-@pytest.mark.parametrize("invalid", [None, "SEE LICENSE IN COPYING", "UNLICENSED", "MIT WITH", "MIT OR (Zlib"])
+@pytest.mark.parametrize("invalid", [None, "SEE LICENSE IN COPYING", "UNLICENSED", "MIT WITH", "MIT OR (Zlib", "MIT+OR Zlib"])
 def test_rejects_missing_or_unsupported_declarations(direct_vm, contract, invalid):
     supply(direct_vm, "alpha", invalid)
     with direct_vm.expect_revert("Unsupported or mismatched npm license declaration"):

@@ -20,9 +20,11 @@ def _parse(expression: str) -> tuple:
     tokens = []
     end = 0
     for match in TOKEN.finditer(expression):
-        if expression[end:match.start()].strip(" \t\r\n"):
+        gap = expression[end:match.start()]
+        token = match[0]
+        if gap.strip(" \t\r\n") or (not gap and tokens and tokens[-1] not in "()" and token not in "()"):
             raise ValueError("Unsupported license expression syntax")
-        tokens.append(match[0])
+        tokens.append(token)
         end = match.end()
     if expression[end:].strip(" \t\r\n") or not 1 <= len(tokens) <= 64:
         raise ValueError("Unsupported license expression tokens")

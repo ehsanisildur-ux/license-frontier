@@ -32,7 +32,7 @@ async function readDeclaration({ name, version, declared }) {
   const data = await response.json();
   assert.equal(data.name, name);
   assert.equal(data.version, version);
-  const tokenize = text => text.match(/[()]|[a-z0-9.-]+/gi).join(" ").toLowerCase();
+  const tokenize = text => text.replace(/[()]/g, " $& ").trim().split(/\s+/).join(" ").toLowerCase();
   assert.equal(tokenize(data.license), tokenize(declared));
   const expression = tokenize(data.license).split(" ").map(token => ["and", "or"].includes(token) ? token.toUpperCase() : token).join(" ");
   return { name, version, expression, source };
