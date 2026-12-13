@@ -180,14 +180,14 @@ class LicenseFrontier(gl.Contract):
         if any(old["name"] == package and old["version"] == version for old in base["claims"]):
             raise gl.vm.UserError("Release already present")
 
-        def evidence():
-            claim = _acquire(package, version)
+        def evidence(claim):
             claims = sorted(base["claims"] + [claim], key=lambda item: (item["name"], item["version"]))
             key, trees, labels = _bundle(claims)
             return key, claims, trees, labels, _parse(claim["expression"])[0]
 
         def leader():
-            key, claims, _, _, new_tree = evidence()
+            claim = _acquire(package, version)
+            key, claims, _, _, new_tree = evidence(claim)
             additions = _expand(new_tree)
             profiles = _antichain(frozenset(profile) | added for profile in base["profiles"] for added in additions)
             return json.dumps({"id": key, "claims": claims, "profiles": [sorted(profile) for profile in profiles]})
@@ -196,7 +196,8 @@ class LicenseFrontier(gl.Contract):
             if not isinstance(outcome, gl.vm.Return):
                 return False
             try:
-                key, claims, trees, labels, _ = evidence()
+                claim = _acquire(package, version)
+                key, claims, trees, labels, _ = evidence(claim)
             except gl.vm.UserError:
                 return False
             expected = {"id": key, "claims": claims, "profiles": _truth_profiles(trees, labels)}
@@ -216,11 +217,11 @@ class LicenseFrontier(gl.Contract):
         for raw in allowed:
             try:
                 node, _ = _parse(raw)
-                if node[0] != "LABEL":
-                    raise ValueError("Expected one approval label")
-                approved.add(node[1])
             except ValueError:
                 raise gl.vm.UserError("Each approval must be one license or WITH term")
+            if node[0] != "LABEL":
+                raise gl.vm.UserError("Each approval must be one license or WITH term")
+            approved.add(node[1])
         missing = _antichain(frozenset(profile) - approved for profile in bundle["profiles"])
         return {"qualifies": len(missing[0]) == 0, "minimum_missing": len(missing[0]),
                 "minimal_additions": [sorted(profile) for profile in missing]}
