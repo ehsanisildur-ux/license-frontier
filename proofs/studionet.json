@@ -1,0 +1,278 @@
+{
+  "network": "studionet",
+  "revision": "c6a23d964c0d24ccdfcdb98061e6e612ee9f173e",
+  "source_sha256": "1575ec15b1312a6c111fa5486fe960338ff34f9a3d23e03946cacb147439785c",
+  "transactions": [
+    {
+      "label": "deploy",
+      "sender": "0x99FD961503Ec32354D43E657785857Fe7036984F",
+      "test_fee_deposit_wei": "25000000000002588",
+      "evm_hash": "0x7b3b36825e329c255dd23e3d954e6f5a4fede6092c1579d00085292d5c3a7825",
+      "hash": "0x7b3b36825e329c255dd23e3d954e6f5a4fede6092c1579d00085292d5c3a7825",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "agree": 4,
+      "votes": 5
+    },
+    {
+      "label": "jszip",
+      "sender": "0x5b2d1B922eb19816cE0050413C487DB34f4140D8",
+      "test_fee_deposit_wei": "150000000000002588",
+      "evm_hash": "0xa2f9570ae26daea43f0219bdb0376fcb62b348a3c6de2f9b3ee56a195d6f89d1",
+      "hash": "0xa2f9570ae26daea43f0219bdb0376fcb62b348a3c6de2f9b3ee56a195d6f89d1",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "agree": 3,
+      "votes": 5,
+      "record": {
+        "claims": [
+          {
+            "expression": "( mit OR gpl-3.0-or-later )",
+            "name": "jszip",
+            "source": "https://registry.npmjs.org/jszip/3.10.1",
+            "version": "3.10.1"
+          }
+        ],
+        "id": "9341cc37d8c86c0a9102d276b543a99726987dd7d1c19965009765ded91a05da",
+        "profiles": [
+          [
+            "gpl-3.0-or-later"
+          ],
+          [
+            "mit"
+          ]
+        ]
+      }
+    },
+    {
+      "label": "pako",
+      "sender": "0x10e8dbCDA48955BF2F7795fD88b6DB38ee8Ff7D1",
+      "test_fee_deposit_wei": "150000000000002588",
+      "evm_hash": "0x05cb40b8b3a1489a1bc6929913da8a0a2f38ce9844f339956808809a6555343f",
+      "hash": "0x05cb40b8b3a1489a1bc6929913da8a0a2f38ce9844f339956808809a6555343f",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "agree": 3,
+      "votes": 5,
+      "record": {
+        "claims": [
+          {
+            "expression": "( mit OR gpl-3.0-or-later )",
+            "name": "jszip",
+            "source": "https://registry.npmjs.org/jszip/3.10.1",
+            "version": "3.10.1"
+          },
+          {
+            "expression": "( mit AND zlib )",
+            "name": "pako",
+            "source": "https://registry.npmjs.org/pako/2.1.0",
+            "version": "2.1.0"
+          }
+        ],
+        "id": "714c71b2210e4fbabb440034fde0d4c8548b8289b284b6699daf1fcf0bac45e5",
+        "profiles": [
+          [
+            "mit",
+            "zlib"
+          ]
+        ]
+      }
+    },
+    {
+      "label": "dompurify",
+      "sender": "0xFD8D6c99bE5aA76E521cdFcD924a798F3E7843B7",
+      "test_fee_deposit_wei": "150000000000002588",
+      "evm_hash": "0x5abc18c609d1b54b3783938d6307283de549d6a161a632fddeb7d0044dd2f4ca",
+      "hash": "0x5abc18c609d1b54b3783938d6307283de549d6a161a632fddeb7d0044dd2f4ca",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "agree": 3,
+      "votes": 5,
+      "record": {
+        "claims": [
+          {
+            "expression": "( mpl-2.0 OR apache-2.0 )",
+            "name": "dompurify",
+            "source": "https://registry.npmjs.org/dompurify/3.2.6",
+            "version": "3.2.6"
+          },
+          {
+            "expression": "( mit OR gpl-3.0-or-later )",
+            "name": "jszip",
+            "source": "https://registry.npmjs.org/jszip/3.10.1",
+            "version": "3.10.1"
+          },
+          {
+            "expression": "( mit AND zlib )",
+            "name": "pako",
+            "source": "https://registry.npmjs.org/pako/2.1.0",
+            "version": "2.1.0"
+          }
+        ],
+        "id": "a5535dd3675550abeba804af6667da195820a9ec6a356cf4a8cbed3e8f2809c6",
+        "profiles": [
+          [
+            "apache-2.0",
+            "mit",
+            "zlib"
+          ],
+          [
+            "mit",
+            "mpl-2.0",
+            "zlib"
+          ]
+        ]
+      }
+    }
+  ],
+  "contract": "0x78D5CEb57E1282DBBe368109a05E1D1B09F0ae12",
+  "readback": {
+    "bundles": [
+      {
+        "claims": [
+          {
+            "expression": "( mit OR gpl-3.0-or-later )",
+            "name": "jszip",
+            "source": "https://registry.npmjs.org/jszip/3.10.1",
+            "version": "3.10.1"
+          }
+        ],
+        "id": "9341cc37d8c86c0a9102d276b543a99726987dd7d1c19965009765ded91a05da",
+        "profiles": [
+          [
+            "gpl-3.0-or-later"
+          ],
+          [
+            "mit"
+          ]
+        ]
+      },
+      {
+        "claims": [
+          {
+            "expression": "( mit OR gpl-3.0-or-later )",
+            "name": "jszip",
+            "source": "https://registry.npmjs.org/jszip/3.10.1",
+            "version": "3.10.1"
+          },
+          {
+            "expression": "( mit AND zlib )",
+            "name": "pako",
+            "source": "https://registry.npmjs.org/pako/2.1.0",
+            "version": "2.1.0"
+          }
+        ],
+        "id": "714c71b2210e4fbabb440034fde0d4c8548b8289b284b6699daf1fcf0bac45e5",
+        "profiles": [
+          [
+            "mit",
+            "zlib"
+          ]
+        ]
+      },
+      {
+        "claims": [
+          {
+            "expression": "( mpl-2.0 OR apache-2.0 )",
+            "name": "dompurify",
+            "source": "https://registry.npmjs.org/dompurify/3.2.6",
+            "version": "3.2.6"
+          },
+          {
+            "expression": "( mit OR gpl-3.0-or-later )",
+            "name": "jszip",
+            "source": "https://registry.npmjs.org/jszip/3.10.1",
+            "version": "3.10.1"
+          },
+          {
+            "expression": "( mit AND zlib )",
+            "name": "pako",
+            "source": "https://registry.npmjs.org/pako/2.1.0",
+            "version": "2.1.0"
+          }
+        ],
+        "id": "a5535dd3675550abeba804af6667da195820a9ec6a356cf4a8cbed3e8f2809c6",
+        "profiles": [
+          [
+            "apache-2.0",
+            "mit",
+            "zlib"
+          ],
+          [
+            "mit",
+            "mpl-2.0",
+            "zlib"
+          ]
+        ]
+      }
+    ],
+    "reviews": [
+      {
+        "id": "9341cc37d8c86c0a9102d276b543a99726987dd7d1c19965009765ded91a05da",
+        "allowed": [],
+        "result": {
+          "minimal_additions": [
+            [
+              "gpl-3.0-or-later"
+            ],
+            [
+              "mit"
+            ]
+          ],
+          "minimum_missing": 1,
+          "qualifies": false
+        }
+      },
+      {
+        "id": "714c71b2210e4fbabb440034fde0d4c8548b8289b284b6699daf1fcf0bac45e5",
+        "allowed": [
+          "GPL-3.0-or-later",
+          "Zlib"
+        ],
+        "result": {
+          "minimal_additions": [
+            [
+              "mit"
+            ]
+          ],
+          "minimum_missing": 1,
+          "qualifies": false
+        }
+      },
+      {
+        "id": "a5535dd3675550abeba804af6667da195820a9ec6a356cf4a8cbed3e8f2809c6",
+        "allowed": [
+          "MIT",
+          "Zlib"
+        ],
+        "result": {
+          "minimal_additions": [
+            [
+              "apache-2.0"
+            ],
+            [
+              "mpl-2.0"
+            ]
+          ],
+          "minimum_missing": 1,
+          "qualifies": false
+        }
+      },
+      {
+        "id": "a5535dd3675550abeba804af6667da195820a9ec6a356cf4a8cbed3e8f2809c6",
+        "allowed": [
+          "MIT",
+          "Zlib",
+          "Apache-2.0"
+        ],
+        "result": {
+          "minimal_additions": [
+            []
+          ],
+          "minimum_missing": 0,
+          "qualifies": true
+        }
+      }
+    ]
+  }
+}

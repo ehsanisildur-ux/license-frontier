@@ -6,6 +6,8 @@
 
 [Contract](contracts/license_frontier.py) · [Tests](tests/direct) · [Submission](SUBMISSION.md)
 
+[StudioNet contract](https://explorer-studio.genlayer.com/address/0x78D5CEb57E1282DBBe368109a05E1D1B09F0ae12) · [Finalized proof](proofs/studionet.json) · [Hosted verification](https://github.com/ehsanisildur-ux/license-frontier/actions/runs/49073277585)
+
 LicenseFrontier lets builders extend a bundle of pinned npm releases and see which combinations of declared license labels would pass a policy. The result keeps every inclusion-minimal combination. Later consumers can change their allowlist and see all minimal ways to close the gap without fetching the releases again.
 
 ```mermaid
@@ -45,6 +47,13 @@ Each bundle supports up to six releases and ten distinct labels. Its identifier 
 
 The final policy query starts with MIT and Zlib already approved. Exactly one further label is needed and either Apache-2.0 or MPL-2.0 works. The demo verifier rebuilds these profiles and the policy results using the published declarations.
 
+| Finalized StudioNet transaction | Agree votes |
+| --- | ---: |
+| [Deploy](https://explorer-studio.genlayer.com/tx/0x7b3b36825e329c255dd23e3d954e6f5a4fede6092c1579d00085292d5c3a7825) | 4/5 |
+| [Observe `jszip`](https://explorer-studio.genlayer.com/tx/0xa2f9570ae26daea43f0219bdb0376fcb62b348a3c6de2f9b3ee56a195d6f89d1) | 3/5 |
+| [Add `pako`](https://explorer-studio.genlayer.com/tx/0x05cb40b8b3a1489a1bc6929913da8a0a2f38ce9844f339956808809a6555343f) | 3/5 |
+| [Add `dompurify`](https://explorer-studio.genlayer.com/tx/0x5abc18c609d1b54b3783938d6307283de549d6a161a632fddeb7d0044dd2f4ca) | 3/5 |
+
 ## Reproduce
 
 ```sh
@@ -54,4 +63,7 @@ genvm-lint check contracts/license_frontier.py
 python -m pytest tests/direct -q
 npm ci
 npm run preflight
+npm run verify
 ```
+
+`npm run verify` independently checks the three npm declarations, the exact deployed source, four finalized receipts, three live bundles and four allowlist queries. [GenVM lint and ten tests](https://github.com/ehsanisildur-ux/license-frontier/actions/runs/49073103848)
